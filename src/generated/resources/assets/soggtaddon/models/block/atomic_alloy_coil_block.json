@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "soggtaddon:block/coils/atomic_alloy/atomic_alloy_coil"
+  }
+}

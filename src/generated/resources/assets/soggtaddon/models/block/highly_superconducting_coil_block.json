@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "soggtaddon:block/casings/highly_superconducting_coil_block"
+  }
+}

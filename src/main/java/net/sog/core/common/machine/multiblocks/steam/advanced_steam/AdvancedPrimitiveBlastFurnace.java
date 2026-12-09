@@ -52,7 +52,6 @@ public class AdvancedPrimitiveBlastFurnace {
                             .or(Predicates.custom(
                                     bws -> GTUtil.isBlockSnow(bws.getBlockState()), null)))
                     .build())
-
             .shapeInfo(definition -> MultiblockShapeInfo.builder()
                     .aisle("BBB", "DEF", "CGC", "CCC")
                     .aisle("BBB", "CAC", "CAC", "CAC")
@@ -65,7 +64,6 @@ public class AdvancedPrimitiveBlastFurnace {
                     .where('D', PartAbility.EXPORT_ITEMS.getAllBlocks().iterator().next())
                     .where('G', PartAbility.IMPORT_FLUIDS.getAllBlocks().iterator().next())
                     .build())
-
             .register();
 
     public static void init() {}

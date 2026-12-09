@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "soggtaddon:item/wafers/perfectly_polished_sapphire_wafer"
+  }
+}

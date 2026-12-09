@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/cube_2_layer/all",
+  "textures": {
+    "bot_all": "soggtaddon:block/coils/resonant_essence/resonant_essence_coil",
+    "top_all": "soggtaddon:block/coils/resonant_essence/resonant_essence_coil_bloom"
+  }
+}

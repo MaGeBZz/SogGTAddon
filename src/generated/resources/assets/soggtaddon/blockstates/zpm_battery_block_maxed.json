@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "soggtaddon:block/zpm_battery_block_maxed"
+    }
+  }
+}

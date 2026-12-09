@@ -1,0 +1,6 @@
+{
+  "parent": "item/handheld",
+  "textures": {
+    "layer0": "gtceu:block/material_sets/infinity/ore_small"
+  }
+}

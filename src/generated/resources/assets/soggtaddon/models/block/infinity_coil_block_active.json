@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/cube_2_layer/all",
+  "textures": {
+    "bot_all": "soggtaddon:block/coils/infinity/infinity_coil",
+    "top_all": "soggtaddon:block/coils/infinity/infinity_coil_bloom"
+  }
+}

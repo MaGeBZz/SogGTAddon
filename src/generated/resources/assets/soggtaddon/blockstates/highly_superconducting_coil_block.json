@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "soggtaddon:block/highly_superconducting_coil_block"
+    }
+  }
+}

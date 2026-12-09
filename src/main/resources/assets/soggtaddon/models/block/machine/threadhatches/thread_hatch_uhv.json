@@ -1,0 +1,6 @@
+{
+    "parent": "gtceu:block/overlay/front",
+    "textures": {
+        "overlay": "soggtaddon:block/machine/threadhatches/thread_hatch_uhv"
+    }
+}

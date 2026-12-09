@@ -22,11 +22,17 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.sog.core.client.SoGClient;
-import net.sog.core.common.data.SoGItems;
 import net.sog.core.common.data.SoGRecipeTypes;
 import net.sog.core.common.data.SoGSounds;
 import net.sog.core.common.data.inits.*;
+import net.sog.core.common.data.items.SoGBatteryItems;
+import net.sog.core.common.data.items.SoGItems;
+import net.sog.core.common.data.materials.SoGMaterialChanges;
 import net.sog.core.common.data.materials.SoGMaterials;
+import net.sog.core.common.data.materials.SoGMaterialsFluidOnly;
+import net.sog.core.common.data.materials.SoGMaterialsPlasma;
+import net.sog.core.common.machine.SoGParallelHatches;
+import net.sog.core.common.machine.threadhatches.ThreadHatch;
 import net.sog.core.common.registry.SoGRegistration;
 import net.sog.core.datagen.SoGDatagen;
 
@@ -40,7 +46,11 @@ public class sogcore {
 
     public static final String MOD_ID = "soggtaddon";
     public static final Logger LOGGER = LogManager.getLogger();
-    public static GTRegistrate SOG_REGISTRATE = GTRegistrate.create(sogcore.MOD_ID);
+
+    // GUCKEN!!
+    // public static GTRegistrate SOG_REGISTRATE = GTRegistrate.create(sogcore.MOD_ID);
+    public static GTRegistrate SOG_REGISTRATE = SoGRegistration.REGISTRATE;
+
     public static RegistryEntry<CreativeModeTab> SOG_CREATIVE_TAB = null;
 
     public sogcore() {
@@ -67,9 +77,10 @@ public class sogcore {
 
     public static void init() {
         SoGRegistration.REGISTRATE.registerRegistrate();
-        SoGItems.init();
         SoGBlockInit.init();
         SoGDatagen.init();
+        SoGItems.init();
+        SoGBatteryItems.init();
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -93,10 +104,12 @@ public class sogcore {
 
     private void addMaterials(MaterialEvent event) {
         SoGMaterials.register();
+        SoGMaterialsFluidOnly.register();
+        SoGMaterialsPlasma.register();
     }
 
     private void modifyMaterials(PostMaterialEvent event) {
-        // SoGMaterialChanges.modifyMaterials();
+        SoGMaterialChanges.modifyMaterials();
     }
 
     private void registerRecipeTypes(GTCEuAPI.RegisterEvent<ResourceLocation, GTRecipeType> event) {
@@ -104,7 +117,10 @@ public class sogcore {
     }
 
     private void registerMachines(GTCEuAPI.RegisterEvent<ResourceLocation, MachineDefinition> event) {
+        ThreadHatch.registerMachine();
+        SoGParallelHatches.init();
         SoGMultiblocksInit.init();
+        SoGSingleblocksInit.init();
         SoGSteamMultiblocksInit.init();
     }
 

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "soggtaddon:block/refracting_hastelloy_c276_casing"
+    }
+  }
+}

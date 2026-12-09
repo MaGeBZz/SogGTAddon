@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "soggtaddon:block/casings/fusion_coil_block_mk_3"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "soggtaddon:uv_battery_block_maxed"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "soggtaddon:blocks/uv_battery_block_maxed"
+}

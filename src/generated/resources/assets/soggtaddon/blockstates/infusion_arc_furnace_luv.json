@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "soggtaddon:block/machine/infusion_arc_furnace_luv",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "soggtaddon:block/machine/infusion_arc_furnace_luv"
+    },
+    "facing=south": {
+      "model": "soggtaddon:block/machine/infusion_arc_furnace_luv",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "soggtaddon:block/machine/infusion_arc_furnace_luv",
+      "y": 270
+    }
+  }
+}

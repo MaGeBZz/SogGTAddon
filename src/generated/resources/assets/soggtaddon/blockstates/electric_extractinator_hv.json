@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "soggtaddon:block/machine/electric_extractinator_hv",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "soggtaddon:block/machine/electric_extractinator_hv"
+    },
+    "facing=south": {
+      "model": "soggtaddon:block/machine/electric_extractinator_hv",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "soggtaddon:block/machine/electric_extractinator_hv",
+      "y": 270
+    }
+  }
+}

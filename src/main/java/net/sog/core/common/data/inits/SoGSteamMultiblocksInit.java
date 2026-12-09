@@ -14,6 +14,7 @@ public class SoGSteamMultiblocksInit {
         LargeSteelCentrifuge.init();
         SteamForgeHammer.init();
         SteamCompressor.init();
+        LargeStoneBarrel.init();
         LargeBarrel.init();
         SteamCentrifuge.init();
         SteamAlloySmelter.init();

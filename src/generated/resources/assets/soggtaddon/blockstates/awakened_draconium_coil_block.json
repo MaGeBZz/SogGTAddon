@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "soggtaddon:block/awakened_draconium_coil_block"
+    },
+    "active=true": {
+      "model": "soggtaddon:block/awakened_draconium_coil_block_active"
+    }
+  }
+}

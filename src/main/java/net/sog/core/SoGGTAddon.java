@@ -5,6 +5,10 @@ import com.gregtechceu.gtceu.api.addon.IGTAddon;
 import com.gregtechceu.gtceu.api.registry.registrate.GTRegistrate;
 
 import net.minecraft.data.recipes.FinishedRecipe;
+import net.sog.core.api.data.SoGMaterialIconType;
+import net.sog.core.common.data.SoGNewMaterialFlags;
+import net.sog.core.common.data.SoGRecipeGen;
+import net.sog.core.common.data.materials.SoGElements;
 
 import java.util.function.Consumer;
 
@@ -26,14 +30,19 @@ public class SoGGTAddon implements IGTAddon {
     }
 
     @Override
+    public void registerElements() {
+        SoGElements.init();
+    }
+
+    @Override
     public void registerTagPrefixes() {
-        // SoGMaterialIconType.init();
-        // SoGNewMaterialFlags.initTagPrefixes();
+        SoGMaterialIconType.init();
+        SoGNewMaterialFlags.initTagPrefixes();
     }
 
     @Override
     public void addRecipes(Consumer<FinishedRecipe> provider) {
-        // SoGRecipeGen.init(provider);
+        SoGRecipeGen.init(provider);
         // TESTRECIPES.init(provider);
     }
 }

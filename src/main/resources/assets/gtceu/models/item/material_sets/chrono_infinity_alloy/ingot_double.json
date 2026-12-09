@@ -1,0 +1,6 @@
+{
+  "parent": "gtceu:item/material_sets/chrono_infinity_alloy/ingot",
+  "textures": {
+    "layer0": "gtceu:item/material_sets/chrono_infinity_alloy/ingot_double"
+  }
+}

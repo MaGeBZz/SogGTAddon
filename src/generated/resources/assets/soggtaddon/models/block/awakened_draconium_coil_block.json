@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "soggtaddon:block/coils/awakened_draconium/awakened_draconium_coil"
+  }
+}

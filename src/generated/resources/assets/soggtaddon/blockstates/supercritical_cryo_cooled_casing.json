@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "soggtaddon:block/supercritical_cryo_cooled_casing"
+    }
+  }
+}

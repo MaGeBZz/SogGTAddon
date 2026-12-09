@@ -8,7 +8,6 @@ import java.text.NumberFormat;
 import java.util.Locale;
 
 public final class CompactCount {
-    // BIG Thanks to Phoenix for this!
 
     private CompactCount() {}
 
@@ -36,7 +35,15 @@ public final class CompactCount {
         return component;
     }
 
+    /** The smallest count the item-count mixins compact (a four-digit count already overflows a slot). */
+    public static final long COUNT_THRESHOLD = 1_000L;
+
     public static String compactIfNumeric(String s) {
+        return compactIfNumeric(s, 10_000L);
+    }
+
+    /** As above, compacting anything at or over {@code threshold} (non-numeric text comes back unchanged). */
+    public static String compactIfNumeric(String s, long threshold) {
         if (s == null || s.isEmpty()) return s;
 
         String cleaned = s.replace(",", "").replace("_", "").trim();
@@ -53,14 +60,14 @@ public final class CompactCount {
             return s;
         }
 
-        if (v < 1_000) return s;
+        if (v < threshold) return s;
 
         if (v >= 1_000_000_000L) return fmt(v, 1_000_000_000L, "B");
         if (v >= 1_000_000L) return fmt(v, 1_000_000L, "M");
         return fmt(v, 1_000L, "k");
     }
 
-    private static String fmt(long v, long unit, String suf) {
+    public static String fmt(long v, long unit, String suf) {
         double d = (double) v / (double) unit;
 
         if (d >= 100.0) return ((long) d) + suf;

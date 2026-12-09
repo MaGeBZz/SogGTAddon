@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "soggtaddon:block/casings/refracting_hastelloy_c276_casing"
+  }
+}

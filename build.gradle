@@ -38,8 +38,6 @@ repositories {
         url "https://maven.firstdarkdev.xyz/snapshots/"
     }
     maven {
-
-        // latvian.dev Maven (KubeJS and Rhino)
         url = "https://maven.latvian.dev/releases"
     }
     maven { // Registrate
@@ -83,7 +81,6 @@ repositories {
     maven {
         name "Modmaven"
         url "https://modmaven.dev/"
-        // For Gradle 5.1 and above, limit it to just AE2
         content {
             includeGroup 'appeng'
         }
@@ -106,16 +103,8 @@ legacyForge {
 
     runs {
         configureEach {
-            // Recommended logging data for a userdev environment
-            // The markers can be added/remove as needed separated by commas.
-            // "SCAN": For mods scan.
-            // "REGISTRIES": For firing of registry events.
-            // "REGISTRYDUMP": For getting the contents of all registries.
             systemProperty 'forge.logging.markers', 'REGISTRIES'
 
-            // Recommended logging level for the console
-            // You can set various levels here.
-            // Please read: https://stackoverflow.com/questions/2031163/when-to-use-the-different-log-levels
             logLevel = org.slf4j.event.Level.DEBUG
         }
         client {
@@ -140,10 +129,6 @@ legacyForge {
     }
 
     mods {
-        // define mod <-> source bindings
-        // these are used to tell the game which sources are for which mod
-        // mostly optional in a single mod project
-        // but multi mod projects should define one per mod
         "${mod_id}" {
             sourceSet(sourceSets.main)
         }
@@ -168,6 +153,7 @@ dependencies {
     modCompileOnly("mezz.jei:jei-${minecraft_version}-common-api:${jei_version}")
     modRuntimeOnly("mezz.jei:jei-${minecraft_version}-forge:${jei_version}")
     modImplementation("dev.emi:emi-forge:${emi_version}+${minecraft_version}")
+    modCompileOnly("curse.maven:jade-324717:5390389")
     modRuntimeOnly("curse.maven:jade-324717:5390389")
 
     // Building Gadgets
@@ -194,15 +180,34 @@ dependencies {
     // FTB Essentials
     modRuntimeOnly ("curse.maven:ftb-essentials-410811:7609948")
 
-    // MouseTweaks - not loading it while runData
-    if (!gradle.startParameter.taskNames.any { it.equalsIgnoreCase("runData") }) {
-        modRuntimeOnly("curse.maven:mouse-tweaks-60089:5338457")
-    }
-
     // GTMThings
     modRuntimeOnly("curse.maven:gtmthings-1104310:7712957")
     modRuntimeOnly ("curse.maven:applied-energistics-2-223794:8991271")
     modRuntimeOnly ("curse.maven:guideme-1173950:8204776")
+
+    // Trash Cans & Connected Glass
+    modRuntimeOnly("curse.maven:trash-cans-394535:9009341")
+    modRuntimeOnly("curse.maven:connected-glass-383129:6811804")
+    modRuntimeOnly("curse.maven:supermartijn642s-core-lib-454372:9083446")
+    modRuntimeOnly("curse.maven:supermartijn642s-config-lib-438332:4715408")
+    modRuntimeOnly("curse.maven:fusion-connected-textures-854949:6923652")
+
+    // Draconic Evolution
+    modRuntimeOnly("curse.maven:draconic-evolution-223565:6793843")
+    modRuntimeOnly("curse.maven:codechicken-lib-1-8-242818:5753868")
+    modRuntimeOnly("curse.maven:brandons-core-231382:5422013")
+
+    // Phoenix Gregic Additions
+    modRuntimeOnly("curse.maven:phoenix-gregic-additons-1344982:7602834")
+
+    // Blood Magic
+    modRuntimeOnly("curse.maven:blood-magic-224791:7251134")
+    modRuntimeOnly("curse.maven:patchouli-306770:6164575")
+
+    // MouseTweaks - not loading it while runData
+    if (!gradle.startParameter.taskNames.any { it.equalsIgnoreCase("runData") }) {
+        modRuntimeOnly("curse.maven:mouse-tweaks-60089:5338457")
+    }
 }
 
 mixin {
@@ -232,10 +237,6 @@ tasks.named('processResources', ProcessResources).configure {
 
 tasks.named('jar', Jar).configure { finalizedBy 'reobfJar' }
 tasks.withType(JavaCompile).configureEach {
-    // ensure that the encoding is set to UTF-8, no matter what the system default is
-    // this fixes some edge cases with special characters not displaying correctly
-    // see http://yodaconditions.net/blog/fix-for-java-file-encoding-problems-with-gradle.html
-    // If Javadoc is generated, this must be specified in that task too.
     options.encoding = "UTF-8"
     options.release.set(17)
     options.compilerArgs << "-Aquiet=true" // Suppress mixin notes

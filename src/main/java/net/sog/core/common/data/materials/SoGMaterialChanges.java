@@ -1,172 +1,98 @@
 package net.sog.core.common.data.materials;
 
-import com.gregtechceu.gtceu.api.data.chemical.material.properties.*;
+import com.gregtechceu.gtceu.api.GTValues;
+import com.gregtechceu.gtceu.api.data.chemical.material.Material;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags;
+import com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialIconSet;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.DustProperty;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.IngotProperty;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.PropertyKey;
+import com.gregtechceu.gtceu.api.data.chemical.material.properties.WireProperties;
 
-import static com.gregtechceu.gtceu.api.data.chemical.material.info.MaterialFlags.*;
+import java.util.List;
+
 import static com.gregtechceu.gtceu.common.data.GTMaterials.*;
 import static net.sog.core.common.data.SoGNewMaterialFlags.*;
 
 public class SoGMaterialChanges {
 
+    private static final List<Material> NANITE_MATERIALS = List.of(
+            // SoG Materials
+            SoGMaterials.CosmicNeutronium,
+
+            // GTM Materials
+            Aluminium,
+            Americium,
+            Copper,
+            Cupronickel,
+            Darmstadtium,
+            Electrum,
+            Europium,
+            Gold,
+            HSSS,
+            Iron,
+            Kanthal,
+            NaquadahAlloy,
+            Neodymium,
+            Neutronium,
+            NiobiumTitanium,
+            RedAlloy,
+            RhodiumPlatedPalladium,
+            StainlessSteel,
+            Steel,
+            Tin,
+            Titanium,
+            Tritanium,
+            Tungsten,
+            TungstenSteel,
+            VanadiumGallium,
+            WroughtIron);
+
     public static void modifyMaterials() {
-        Aluminium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
+        for (Material material : NANITE_MATERIALS) {
+            material.addFlags(
+                    SOG_GENERATE_NANITES,
+                    SOG_GENERATE_ULTRADENSE_PLATE);
+        }
 
         Americium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Copper.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Cupronickel.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Darmstadtium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Electrum.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Europium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Graphene.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Gold.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        HSSS.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Iron.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Kanthal.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        NaquadahAlloy.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Neodymium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
+                MaterialFlags.GENERATE_GEAR,
+                MaterialFlags.GENERATE_SMALL_GEAR);
+        Americium.setProperty(
+                PropertyKey.WIRE,
+                new WireProperties(GTValues.V[GTValues.UV], 4, 1, false));
+        Californium.setProperty(
+                PropertyKey.DUST, new DustProperty());
+        Neutronium.setMaterialIconSet(
+                MaterialIconSet.RADIOACTIVE);
         Neutronium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        NiobiumTitanium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        RedAlloy.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        RhodiumPlatedPalladium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
+                MaterialFlags.GENERATE_FINE_WIRE,
+                MaterialFlags.GENERATE_FOIL,
+                MaterialFlags.GENERATE_RING,
+                MaterialFlags.GENERATE_ROUND,
+                MaterialFlags.GENERATE_GEAR,
+                MaterialFlags.GENERATE_SMALL_GEAR,
+                MaterialFlags.GENERATE_BOLT_SCREW,
+                MaterialFlags.GENERATE_DENSE);
+        Nihonium.setProperty(
+                PropertyKey.DUST, new DustProperty());
+        Nihonium.setProperty(
+                PropertyKey.INGOT, new IngotProperty());
+        PolyvinylButyral.addFlags(
+                MaterialFlags.GENERATE_FOIL);
+        Ruridit.setProperty(
+                PropertyKey.WIRE,
+                new WireProperties(GTValues.V[GTValues.LuV], 4, 1, false));
+        Spessartine.addFlags(
+                MaterialFlags.GENERATE_LENS);
         StainlessSteel.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Steel.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Tin.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Titanium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Tritanium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        Tungsten.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        TungstenSteel.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
+                MaterialFlags.GENERATE_DENSE);
+        Thallium.setProperty(
+                PropertyKey.DUST, new DustProperty());
+        Thallium.setProperty(
+                PropertyKey.INGOT, new IngotProperty());
         VanadiumGallium.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        WroughtIron.addFlags(
-                GENERATE_NANITES,
-                GENERATE_ULTRADENSE_PLATE);
-
-        /*
-         * Cadmium.setProperty(
-         * PropertyKey.FLUID,
-         * new FluidProperty(
-         * FluidStorageKeys.LIQUID,
-         * new FluidBuilder()));
-         * 
-         * Californium.setProperty(PropertyKey.DUST, new DustProperty());
-         * Californium.setProperty(
-         * PropertyKey.FLUID,
-         * new FluidProperty(
-         * FluidStorageKeys.LIQUID,
-         * new FluidBuilder()));
-         * 
-         * Diamond.setProperty(
-         * PropertyKey.FLUID,
-         * new FluidProperty(
-         * FluidStorageKeys.LIQUID,
-         * new FluidBuilder()));
-         * 
-         * Neptunium.setProperty(
-         * PropertyKey.FLUID,
-         * new FluidProperty(
-         * FluidStorageKeys.GAS,
-         * new FluidBuilder()));
-         * 
-         * Nihonium.setProperty(PropertyKey.DUST, new DustProperty());
-         * Nihonium.setProperty(PropertyKey.INGOT, new IngotProperty());
-         * Nihonium.setProperty(
-         * PropertyKey.FLUID,
-         * new FluidProperty(
-         * FluidStorageKeys.LIQUID,
-         * new FluidBuilder()));
-         * 
-         * Oganesson.setProperty(
-         * PropertyKey.FLUID,
-         * new FluidProperty(
-         * FluidStorageKeys.GAS,
-         * new FluidBuilder()));
-         * 
-         * PolyvinylButyral.addFlags(
-         * GENERATE_FOIL);
-         * 
-         * Thallium.setProperty(PropertyKey.DUST, new DustProperty());
-         * Thallium.setProperty(PropertyKey.INGOT, new IngotProperty());
-         * Thallium.setProperty(
-         * PropertyKey.FLUID,
-         * new FluidProperty(
-         * FluidStorageKeys.LIQUID,
-         * new FluidBuilder()));
-         */
+                MaterialFlags.GENERATE_GEAR,
+                MaterialFlags.GENERATE_SMALL_GEAR);
     }
 }

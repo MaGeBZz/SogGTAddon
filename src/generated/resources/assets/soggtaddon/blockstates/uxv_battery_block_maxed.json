@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "soggtaddon:block/uxv_battery_block_maxed"
+    }
+  }
+}

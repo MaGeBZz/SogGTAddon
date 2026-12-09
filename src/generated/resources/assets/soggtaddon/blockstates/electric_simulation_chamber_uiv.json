@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "soggtaddon:block/machine/electric_simulation_chamber_uiv",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "soggtaddon:block/machine/electric_simulation_chamber_uiv"
+    },
+    "facing=south": {
+      "model": "soggtaddon:block/machine/electric_simulation_chamber_uiv",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "soggtaddon:block/machine/electric_simulation_chamber_uiv",
+      "y": 270
+    }
+  }
+}

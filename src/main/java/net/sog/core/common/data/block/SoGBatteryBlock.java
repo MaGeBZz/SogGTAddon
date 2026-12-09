@@ -17,7 +17,6 @@ import lombok.Getter;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
-import java.util.Locale;
 
 public class SoGBatteryBlock extends Block {
 
@@ -44,19 +43,100 @@ public class SoGBatteryBlock extends Block {
     @MethodsReturnNonnullByDefault
     public enum BatteryPartType implements StringRepresentable, IBatteryData {
 
-        // Energy Cluster * 6
-        UXV_ULTIMATE(GTValues.UXV, Long.MAX_VALUE),       // Ultimate Battery
-        ;
+        ULV_ULTIMATE(
+                "ulv_battery_block_maxed",
+                GTValues.ULV,
+                900_000L),
+        LV_ULTIMATE(
+                "lv_battery_block_maxed",
+                GTValues.LV,
+                3_600_000L),
+        MV_ULTIMATE(
+                "mv_battery_block_maxed",
+                GTValues.MV,
+                12_600_000L),
+        HV_ULTIMATE(
+                "hv_battery_block_maxed",
+                GTValues.HV,
+                172_800_000L),
+        EV_ULTIMATE(
+                "ev_battery_block_maxed",
+                GTValues.EV,
+                675_000_000L),
+        IV_ULTIMATE(
+                "iv_battery_block_maxed",
+                GTValues.IV,
+                3_600_000_000L),
+        LUV_ULTIMATE(
+                "luv_battery_block_maxed",
+                GTValues.LuV,
+                14_400_000_000L),
+        ZPM_ULTIMATE(
+                "zpm_battery_block_maxed",
+                GTValues.ZPM,
+                57_600_000_000L),
+        UV_ULTIMATE(
+                "uv_battery_block_maxed",
+                GTValues.UV,
+                184_320_000_000L),
+        UHV_ULTIMATE(
+                "uhv_battery_block_maxed",
+                GTValues.UHV,
+                1_000_000_000_000L),
+        UEV_ULTIMATE(
+                "uev_battery_block_maxed",
+                GTValues.UEV,
+                25_000_000_000_000L),
+        UEV_MID(
+                "uev_battery_block_mid",
+                GTValues.UEV,
+                6_250_000_000_000L),
+        UIV_ULTIMATE(
+                "uiv_battery_block_maxed",
+                GTValues.UIV,
+                625_000_000_000_000L),
+        UIV_MID(
+                "uiv_battery_block_mid",
+                GTValues.UIV,
+                156_250_000_000_000L),
+        UXV_ULTIMATE(
+                "uxv_battery_block_maxed",
+                GTValues.UXV,
+                15_625_000_000_000_000L),
+        UXV_MID(
+                "uxv_battery_block_mid",
+                GTValues.UXV,
+                3_906_250_000_000_000L),
+        OPV_ULTIMATE(
+                "opv_battery_block_maxed",
+                GTValues.OpV,
+                390_625_000_000_000_000L),
+        OPV_MID(
+                "opv_battery_block_mid",
+                GTValues.OpV,
+                97_656_250_000_000_000L),
+        MAX_ULTIMATE(
+                "max_battery_block_maxed",
+                GTValues.MAX,
+                Long.MAX_VALUE),
+        MAX_MID(
+                "max_battery_block_mid",
+                GTValues.MAX,
+                Long.MAX_VALUE / 4),
+                ;
 
         private final int tier;
         private final long capacity;
+        private final String batteryName;
 
         BatteryPartType() {
+            this.batteryName = "";
             this.tier = -1;
             this.capacity = 0;
         }
 
-        BatteryPartType(int tier, long capacity) {
+        BatteryPartType(String batteryName, int tier, long capacity) {
+            this.batteryName = batteryName;
             this.tier = tier;
             this.capacity = capacity;
         }
@@ -71,10 +151,9 @@ public class SoGBatteryBlock extends Block {
             return capacity;
         }
 
-        // must be separately named because of reobf issue
         @Override
         public String getBatteryName() {
-            return name().toLowerCase(Locale.ROOT);
+            return batteryName;
         }
 
         @Override

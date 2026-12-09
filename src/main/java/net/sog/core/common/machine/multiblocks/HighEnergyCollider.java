@@ -24,7 +24,8 @@ import java.util.function.BiFunction;
 
 import static com.gregtechceu.gtceu.api.pattern.Predicates.*;
 import static com.gregtechceu.gtceu.common.data.models.GTMachineModels.*;
-import static net.sog.core.common.data.SoGBlocks.*;
+import static net.sog.core.common.data.block.SoGBlocksBattery.BATTERY_ULTIMATE_UXV;
+import static net.sog.core.common.data.block.SoGCasings.*;
 import static net.sog.core.common.registry.SoGRegistration.REGISTRATE;
 
 @SuppressWarnings("all")

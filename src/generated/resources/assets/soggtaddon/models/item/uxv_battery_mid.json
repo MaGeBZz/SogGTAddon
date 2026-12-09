@@ -1,0 +1,56 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "soggtaddon:item/battery/uxv_battery_mid/0",
+      "predicate": {
+        "soggtaddon:battery": 0.0
+      }
+    },
+    {
+      "model": "soggtaddon:item/battery/uxv_battery_mid/1",
+      "predicate": {
+        "soggtaddon:battery": 0.01
+      }
+    },
+    {
+      "model": "soggtaddon:item/battery/uxv_battery_mid/2",
+      "predicate": {
+        "soggtaddon:battery": 0.02
+      }
+    },
+    {
+      "model": "soggtaddon:item/battery/uxv_battery_mid/3",
+      "predicate": {
+        "soggtaddon:battery": 0.03
+      }
+    },
+    {
+      "model": "soggtaddon:item/battery/uxv_battery_mid/4",
+      "predicate": {
+        "soggtaddon:battery": 0.04
+      }
+    },
+    {
+      "model": "soggtaddon:item/battery/uxv_battery_mid/5",
+      "predicate": {
+        "soggtaddon:battery": 0.05
+      }
+    },
+    {
+      "model": "soggtaddon:item/battery/uxv_battery_mid/6",
+      "predicate": {
+        "soggtaddon:battery": 0.06
+      }
+    },
+    {
+      "model": "soggtaddon:item/battery/uxv_battery_mid/7",
+      "predicate": {
+        "soggtaddon:battery": 0.07
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "soggtaddon:item/battery/uxv_battery_mid/1"
+  }
+}

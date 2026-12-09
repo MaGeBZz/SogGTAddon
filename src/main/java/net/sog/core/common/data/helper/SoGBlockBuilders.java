@@ -1,9 +1,6 @@
 package net.sog.core.common.data.helper;
 
-import com.gregtechceu.gtceu.api.GTCEuAPI;
 import com.gregtechceu.gtceu.api.block.ActiveBlock;
-import com.gregtechceu.gtceu.api.block.ICoilType;
-import com.gregtechceu.gtceu.common.block.CoilBlock;
 import com.gregtechceu.gtceu.common.data.models.GTModels;
 import com.gregtechceu.gtceu.data.recipe.CustomTags;
 
@@ -22,21 +19,33 @@ import static net.sog.core.common.registry.SoGRegistration.REGISTRATE;
 
 public class SoGBlockBuilders {
 
-    public static BlockEntry<CoilBlock> createCoilBlock(ICoilType coilType) {
-        BlockEntry<CoilBlock> coilBlock = REGISTRATE
-                .block(coilType.getName() + "_coil_block", p -> new CoilBlock(p, coilType))
+    public static BlockEntry<Block> createCasingBlocks(String id, String ingameName) {
+        return REGISTRATE.block(id, Block::new)
                 .initialProperties(() -> Blocks.IRON_BLOCK)
-                .addLayer(() -> RenderType::cutoutMipped)
-                .blockstate(GTModels.createCoilModel(coilType))
+                .lang(ingameName)
                 .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
-                .item(BlockItem::new).build().register();
-        GTCEuAPI.HEATING_COILS.put(coilType, coilBlock);
-        return coilBlock;
+                .blockstate((ctx, prov) -> prov.simpleBlock(ctx.getEntry(),
+                        prov.models().cubeAll(ctx.getName(),
+                                prov.modLoc("block/casings/" + id))))
+                .simpleItem()
+                .register();
     }
 
-    public static BlockEntry<ActiveBlock> createActiveCasing(String name, String texturePath) {
-        return REGISTRATE.block(name, ActiveBlock::new)
+    public static BlockEntry<Block> createRandomBlocks(String id, String ingameName) {
+        return REGISTRATE.block(id, Block::new)
+                .initialProperties(() -> Blocks.IRON_BLOCK)
+                .lang(ingameName)
+                .blockstate((ctx, prov) -> prov.simpleBlock(ctx.getEntry(),
+                        prov.models().cubeAll(ctx.getName(),
+                                prov.modLoc("block/" + id))))
+                .simpleItem()
+                .register();
+    }
+
+    public static BlockEntry<ActiveBlock> createActiveCasing(String id, String ingameName, String texturePath) {
+        return REGISTRATE.block(id, ActiveBlock::new)
                 .addLayer(() -> RenderType::cutoutMipped)
+                .lang(ingameName)
                 .blockstate((ctx, prov) -> prov.simpleBlock(
                         ctx.get(),
                         prov.models().cubeAll(
@@ -48,24 +57,14 @@ public class SoGBlockBuilders {
                 .register();
     }
 
-    public static BlockEntry<Block> createGlassBlock(String name, String texture) {
+    public static BlockEntry<Block> createGlassBlock(String name, String ingameName, String texturePath) {
         NonNullFunction<BlockBehaviour.Properties, Block> supplier = GlassBlock::new;
         return REGISTRATE.block(name, supplier)
                 .initialProperties(() -> Blocks.GLASS)
+                .lang(ingameName)
                 .properties(p -> p.isValidSpawn((s, l, p2, e) -> false))
                 .addLayer(() -> RenderType::translucent)
-                .exBlockstate(GTModels.cubeAllModel(new ResourceLocation("gtultimatecore", texture)))
-                .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
-                .item(BlockItem::new).build().register();
-    }
-
-    public static BlockEntry<Block> createCasingBlock(String name, String texture) {
-        return REGISTRATE.block(name, Block::new)
-                .initialProperties(() -> Blocks.IRON_BLOCK)
-                .properties(p -> p.isValidSpawn((s, l, p2, e) -> false))
-                .addLayer(() -> RenderType::cutoutMipped)
-                .exBlockstate(GTModels.cubeAllModel(new ResourceLocation("gtultimatecore", texture)))
-                .tag(CustomTags.MINEABLE_WITH_CONFIG_VALID_PICKAXE_WRENCH)
+                .exBlockstate(GTModels.cubeAllModel(new ResourceLocation("soggtaddon", texturePath)))
                 .item(BlockItem::new).build().register();
     }
 }

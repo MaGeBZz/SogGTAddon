@@ -7,6 +7,7 @@
   "client": [
     "GuiGraphicsCountSuffixMixin",
     "emi.EMIFavoritesMixin",
+    "emi.EMIRenderHelperMixin",
     "emi.EMIScreenManagerAccessor",
     "emi.EMIScreenManagerMixin"
   ],
@@ -16,7 +17,8 @@
   "mixins": [
     "accessor.MinecraftServerStorageAccessor",
     "EmiApiMixin",
-    "SillyMixin",
-    "ItemStackTooltipMixin"
+    "ItemStackTooltipMixin",
+    "gtm_changes.UltimateBatteryCapacity",
+    "gtm_changes.UHVUltimateCapacitorCapacity"
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "soggtaddon:block/battery/ev_battery_block_maxed/top",
+    "side": "soggtaddon:block/battery/ev_battery_block_maxed/side",
+    "top": "soggtaddon:block/battery/ev_battery_block_maxed/top"
+  }
+}

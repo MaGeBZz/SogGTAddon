@@ -1,0 +1,9 @@
+{
+    "ldlib": {
+        "connection": "soggtaddon:block/coils/awakened_draconium/awakened_draconium_coil_bloom_ctm",
+        "emissive": true
+    },
+    "shimmer": {
+        "bloom": true
+    }
+}

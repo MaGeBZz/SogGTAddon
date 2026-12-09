@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "soggtaddon:item/circuit_boards/highly_resonative_printed_circuit_board"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "soggtaddon:item/highly_draconized_engraved_lapotron_chip"
+  }
+}

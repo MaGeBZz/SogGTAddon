@@ -11,9 +11,10 @@ import java.util.function.Predicate;
 
 public class SoGNewMaterialFlags {
 
-    public static final MaterialFlag GENERATE_NANITES = new MaterialFlag.Builder("generate_nanites")
+    public static final MaterialFlag SOG_GENERATE_NANITES = new MaterialFlag.Builder("generate_nanites")
             .build();
-    public static final MaterialFlag GENERATE_ULTRADENSE_PLATE = new MaterialFlag.Builder("generate_ultradense_plate")
+    public static final MaterialFlag SOG_GENERATE_ULTRADENSE_PLATE = new MaterialFlag.Builder(
+            "generate_ultradense_plate")
             .build();
 
     public static TagPrefix ultraDense;
@@ -26,18 +27,18 @@ public class SoGNewMaterialFlags {
                 .idPattern("ultradense_%s_plate")
                 .defaultTagPath("ultra_dense_plates/%s")
                 .defaultTagPath("ultra_dense_plates")
-                .materialIconType(SoGMaterialIconType.ultraDense)
+                .materialIconType(SoGMaterialIconType.sog_ultraDense)
                 .unificationEnabled(true)
                 .generateItem(true)
-                .generationCondition(mat -> mat.hasFlag(SoGNewMaterialFlags.GENERATE_ULTRADENSE_PLATE));
+                .generationCondition(mat -> mat.hasFlag(SoGNewMaterialFlags.SOG_GENERATE_ULTRADENSE_PLATE));
 
         nanites = new TagPrefix("nanites")
                 .idPattern("%s_nanites")
                 .defaultTagPath("nanites/%s")
                 .defaultTagPath("nanites")
-                .materialIconType(SoGMaterialIconType.nanites)
+                .materialIconType(SoGMaterialIconType.sog_nanites)
                 .unificationEnabled(true)
                 .generateItem(true)
-                .generationCondition(mat -> mat.hasFlag(SoGNewMaterialFlags.GENERATE_NANITES));
+                .generationCondition(mat -> mat.hasFlag(SoGNewMaterialFlags.SOG_GENERATE_NANITES));
     }
 }

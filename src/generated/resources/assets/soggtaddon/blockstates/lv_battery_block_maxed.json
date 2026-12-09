@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "soggtaddon:block/lv_battery_block_maxed"
+    }
+  }
+}

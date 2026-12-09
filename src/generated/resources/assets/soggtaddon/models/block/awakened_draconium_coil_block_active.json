@@ -1,0 +1,7 @@
+{
+  "parent": "gtceu:block/cube_2_layer/all",
+  "textures": {
+    "bot_all": "soggtaddon:block/coils/awakened_draconium/awakened_draconium_coil",
+    "top_all": "soggtaddon:block/coils/awakened_draconium/awakened_draconium_coil_bloom"
+  }
+}

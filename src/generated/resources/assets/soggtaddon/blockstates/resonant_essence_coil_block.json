@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "soggtaddon:block/resonant_essence_coil_block"
+    },
+    "active=true": {
+      "model": "soggtaddon:block/resonant_essence_coil_block_active"
+    }
+  }
+}

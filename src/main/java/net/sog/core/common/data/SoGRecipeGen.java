@@ -35,14 +35,14 @@ public class SoGRecipeGen {
             return;
         }
 
-        if (material.hasFlag(SoGNewMaterialFlags.GENERATE_ULTRADENSE_PLATE)) {
-            // Genereal Recipe 64 Plates -> 1 Ultra-Dense in Bender
+        if (material.hasFlag(SoGNewMaterialFlags.SOG_GENERATE_ULTRADENSE_PLATE)) {
+            // General Recipe 1024 Plates -> 1 Ultra-Dense in Bender
             GTRecipeTypes.BENDER_RECIPES.recipeBuilder("ultradense_plate_" + material.getName())
-                    .inputItems(plate, material, 512)
-                    .outputItems(ultraDense, material, 1)
                     .circuitMeta(16)
+                    .inputItems(plate, material, 1024)
+                    .outputItems(ultraDense, material, 1)
                     .duration((int) (material.getMass() * 20 * 4))
-                    .EUt(VA[IV])
+                    .EUt(VA[LV])
                     .save(provider);
         }
     }
@@ -56,15 +56,16 @@ public class SoGRecipeGen {
             return;
         }
 
-        if (material.hasFlag(SoGNewMaterialFlags.GENERATE_NANITES)) {
+        if (material.hasFlag(SoGNewMaterialFlags.SOG_GENERATE_NANITES)) {
             // General Recipe 1 Dust -> 1 Nanite in Assembler
             GTRecipeTypes.ASSEMBLER_RECIPES.recipeBuilder("nanites_" + material.getName())
                     .inputItems(ingot, material, 2048)
                     .inputItems(dust, material, 2048)
                     .inputItems(plate, material, 2048)
+                    .inputItems(ultraDense, material, 16)
                     .inputFluids(material.getFluid(40960))
                     .outputItems(nanites, material, 1)
-                    .duration((int) (material.getMass() * 20 * 64))
+                    .duration((int) (material.getMass() * 20 * 4))
                     .EUt(VA[IV])
                     .save(provider);
         }
